@@ -32,7 +32,7 @@ class Controller:
             ft.Text(f"Il grafo ha {num_cc} componenti connesse."))
         self._view.lista_visualizzazione.controls.append(ft.Text("Di seguito il dettaglio sui nodi:"))
 
-        nodes = self._model.get_nodes()
+        nodes = self._model.get_nodes(year_n)
         if nodes is not None:
             for n in nodes:
                 # n è un oggetto Stazione
@@ -68,7 +68,7 @@ class Controller:
         """Popola il dropdown con le stazioni presenti nel grafo."""
         self._view.dd_stazione.options.clear()
 
-        nodes = self._model.get_nodes()
+        nodes = self._model.get_nodes(int(self._view.txt_anno.value))
         if nodes is not None:
             for s in nodes:
                 # key = id della stazione (come stringa), text = nome mostrato
@@ -84,5 +84,5 @@ class Controller:
 
         # il value del dropdown è la key dell'opzione, cioè l'id della stazione
         id_stazione = int(e.control.value)
-        self._current_stazione = next((s for s in self._model.get_nodes() if s.id == id_stazione), None)
+        self._current_stazione = next((s for s in self._model.get_nodes(int(self._view.txt_anno.value)) if s.id == id_stazione), None)
         print("Stazione selezionata:", self._current_stazione)
